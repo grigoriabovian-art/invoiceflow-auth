@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Восстановление пароля</title>
+    <script>
+        window.onload = function() {
+            // Берем параметры (userId и secret) из текущей ссылки
+            const params = window.location.search;
+            // Формируем диплинк и перенаправляем в iOS/Android приложение
+            window.location.href = "invoiceflow://reset-password" + params;
+
+            // Если приложение вдруг не установлено, покажем текст-заглушку
+            setTimeout(() => {
+                document.getElementById("message").innerText = "Если приложение не открылось автоматически, пожалуйста, вернитесь на экран авторизации.";
+            }, 2500);
+        }
+    </script>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 50px;">
+    <h3 id="message">Открываем приложение InvoiceFlow...</h3>
+</body>
+</html>
